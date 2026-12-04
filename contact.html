@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>  
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Habib Mukhlis(Habibur Rahman) ·Al-Haq Studio</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+         <!-- Header Navigation -->
+         <header class="site-header" data-variant="">
+            <img src="Assets\img\studio-logo.png" alt="My Website Logo" class="logo">
+            <h1 class="site-title"></h1>
+            <a class="logo-link"></a>
+            <button class="menu-button" type="button" onclick="toggleMenu()" aria-controls="main-menu" aria-expanded="false">
+                <span aria-hidden="true">&#9776;</span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav id="main-menu" class="site-nav" aria-label="Main navigation">
+                <a href="about.html">About me</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact me</a>
+                <a href="edu.html">Education & Qualifications</a>
+            </nav>
+        </header>
+        <div class="contact-form">
+            <form action="#" method="POST">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name.." required>
+          
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="Your email.." required>
+          
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write something.." rows="6" required></textarea>
+          
+              <input type="submit" value="Send">
+            </form>
+          </div>
+    <footer>
+            <P>©2026 All rights reserved</P>
+        </footer>    
+    <script>  
+          const header = document.querySelector('.site-header');
+
+          header.dataset.variant = "contact";        // visual differences
+          document.querySelector('.site-title').textContent = "Contact";
+          document.querySelector('.logo-link').href = "contact.html"; // encoded URL
+          function toggleMenu() {
+              const menu = document.getElementById("main-menu");
+              const button = document.querySelector(".menu-button");
+              const isOpen = menu.classList.toggle("menu-open");
+
+              button.setAttribute("aria-expanded", isOpen);
+              button.querySelector(".sr-only").textContent = isOpen ? "Close menu" : "Open menu";
+          }
+      </script>  
+    </body>
+
+</html>

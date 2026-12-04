@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>  
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Habib Mukhlis (Habibur Rahman) · Founder of Al-Haq Studio & Al-Haq Initiative · Systems Architect & Software Engineer">
+        <title>Habib Mukhlis(Habibur Rahman) ·Al-Haq Studio</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+  
+    <body>
+        <header>
+            <button class="menu-button" type="button" onclick="toggleMenu()" aria-controls="main-menu" aria-expanded="false">
+                <span aria-hidden="true">&#9776;</span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav id="main-menu" class="menu" aria-label="Main navigation">
+                <a href="about.html">About me</a>
+                <a href="projects.html">Projects</a>
+            </nav>
+            <h1>Habib Meranai (Habibur Rahman)</h1>
+            <p><b> Al-Haq Studio & Al-Haq Initiative </b>· Systems Architect & Software Engineer</p>
+        </header>
+        <main>
+            <section id="about">
+                <h1>About me</h1>
+                <p>I am a passionate 19 year old student currently studying ICT level 2 at Guildford College of Higher Education</p>
+            </section>
+            <section id="projects">
+                <h2>Projects</h2>
+                <ul>
+                    <li>Portfolio Page/Showcase</li>
+                    <li>Tools & Software</li>
+                    <li>Research and Writings</li>
+                </ul>
+            </section>
+        </main>
+        <footer>
+            <p>©2026 All rights reserved</p>
+        </footer>
+        <script>
+            function toggleMenu() {
+                const menu = document.getElementById("main-menu");
+                const button = document.querySelector(".menu-button");
+                const isOpen = menu.classList.toggle("menu-open");
+
+                button.setAttribute("aria-expanded", isOpen);
+                button.querySelector(".sr-only").textContent = isOpen ? "Close menu" : "Open menu";
+            }
+        </script>
+    </body>
+</html>

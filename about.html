@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>  
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Habib Mukhlis(Habibur Rahman) ·Al-Haq Studio</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+  
+    <body>
+        <!-- Header Navigation -->
+        <header class="site-header" data-variant="">
+            <img src="Assets\img\studio-logo.png" alt="My Website Logo" class="logo">
+            <a class="logo-link"><link src="Assets\img\studio-logo.png" class="site-logo"></a>
+            <nav class="site-nav"></nav>
+            <button class="menu-button" type="button" onclick="toggleMenu()" aria-controls="main-menu" aria-expanded="false">
+                
+                <span aria-hidden="true">&#9776;</span>
+                <span class="sr-only">Open menu</span>
+            </button>
+            <nav id="main-menu" class="site-nav" aria-label="Main navigation">
+                <a href="home.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact me</a>
+                <a href="edu.html">Education & Qualifications</a>
+            </nav>
+        </header>
+        <main>
+            <section id="about">
+                <h1>About me</h1>
+                <p>I am a passionate 19 year old student currently studying ICT level 2 at Guildford College of Higher Education</p>
+            </section>
+            <section id="projects">
+                <h2>Projects</h2>
+                <ul>
+                    <li>Portfolio Page/Showcase</li>
+                    <li>Tools & Software</li>
+                    <li>Research and Writings</li>
+                </ul>
+            </section>
+        </main>
+        <footer>
+            <P>©2026 All rights reserved</P>
+        </footer>
+        <script>
+            const header = document.querySelector('.site-header');
+
+            header.dataset.variant = "home";        // visual differences
+            document.querySelector('.site-title').textContent = "Welcome";
+            document.querySelector('.logo-link').href = "thisis%20my%20home"; // encoded URL
+            function toggleMenu() {
+                const menu = document.getElementById("main-menu");
+                const button = document.querySelector(".menu-button");
+                const isOpen = menu.classList.toggle("menu-open");
+
+                button.setAttribute("aria-expanded", isOpen);
+                button.querySelector(".sr-only").textContent = isOpen ? "Close menu" : "Open menu";
+            }
+        </script>
+    </body>
+</html>
