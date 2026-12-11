@@ -9,17 +9,24 @@
     </head>
   
     <body>
-        <header>
+        <!-- Header Navigation -->
+        <header class="site-header" data-variant="">
+            <a href="home.html">
+                <img src="assets/img/studio-logo.png" alt="My Website Logo" class="logo">
+            </a>
+
+                <span class="site-title"></span>
+            </a>
             <button class="menu-button" type="button" onclick="toggleMenu()" aria-controls="main-menu" aria-expanded="false">
                 <span aria-hidden="true">&#9776;</span>
                 <span class="sr-only">Open menu</span>
             </button>
-            <nav id="main-menu" class="menu" aria-label="Main navigation">
+            <nav id="main-menu" class="site-nav" aria-label="Main navigation">
+                <a href="home.html">Home</a>
                 <a href="about.html">About me</a>
-                <a href="projects.html">Projects</a>
+                <a href="contact.html">Contact me</a>
+                <a href="edu.html">Education & Qualifications</a>
             </nav>
-            <h1>Habib Meranai (Habibur Rahman)</h1>
-            <p><b> Al-Haq Studio & Al-Haq Initiative </b>· Systems Architect & Software Engineer</p>
         </header>
         <main>
             <section id="about">
@@ -37,16 +44,24 @@
         </main>
         <footer>
             <p>©2026 All rights reserved</p>
-        </footer>
-        <script>
-            function toggleMenu() {
-                const menu = document.getElementById("main-menu");
-                const button = document.querySelector(".menu-button");
-                const isOpen = menu.classList.toggle("menu-open");
-
-                button.setAttribute("aria-expanded", isOpen);
-                button.querySelector(".sr-only").textContent = isOpen ? "Close menu" : "Open menu";
-            }
-        </script>
+            <script>
+                const header = document.querySelector('.site-header');
+    
+                header.dataset.variant = "projects"; // visual differences
+                
+                // This will now successfully target the span we added above
+                const siteTitle = document.querySelector('.site-title');
+                if (siteTitle) {
+                    siteTitle.textContent = "My Projects";
+                }
+                function toggleMenu() {
+                    const menu = document.getElementById("main-menu");
+                    const button = document.querySelector(".menu-button");
+                    const isOpen = menu.classList.toggle("menu-open");
+    
+                    button.setAttribute("aria-expanded", isOpen);
+                    button.querySelector(".sr-only").textContent = isOpen ? "Close menu" : "Open menu";
+                }
+            </script>
     </body>
 </html>

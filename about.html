@@ -10,11 +10,13 @@
     <body>
         <!-- Header Navigation -->
         <header class="site-header" data-variant="">
-            <img src="Assets\img\studio-logo.png" alt="My Website Logo" class="logo">
-            <a class="logo-link"><link src="Assets\img\studio-logo.png" class="site-logo"></a>
+            <a href="home.html">
+                <img src="assets/img/studio-logo.png" alt="My Website Logo" class="logo">
+            </a>
+
+            <span class="site-title"></span>
             <nav class="site-nav"></nav>
             <button class="menu-button" type="button" onclick="toggleMenu()" aria-controls="main-menu" aria-expanded="false">
-                
                 <span aria-hidden="true">&#9776;</span>
                 <span class="sr-only">Open menu</span>
             </button>
@@ -27,7 +29,7 @@
         </header>
         <main>
             <section id="about">
-                <h1>About me</h1>
+                <h1>About <br> Me</h1>
                 <p>I am a passionate 19 year old student currently studying ICT level 2 at Guildford College of Higher Education</p>
             </section>
             <section id="projects">
@@ -45,9 +47,14 @@
         <script>
             const header = document.querySelector('.site-header');
 
-            header.dataset.variant = "home";        // visual differences
-            document.querySelector('.site-title').textContent = "Welcome";
-            document.querySelector('.logo-link').href = "thisis%20my%20home"; // encoded URL
+            header.dataset.variant = "home"; // visual differences
+            
+            // This will now successfully target the span we added above
+            const siteTitle = document.querySelector('.site-title');
+            if (siteTitle) {
+                siteTitle.textContent = "Welcome";
+            }
+
             function toggleMenu() {
                 const menu = document.getElementById("main-menu");
                 const button = document.querySelector(".menu-button");
